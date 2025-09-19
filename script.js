@@ -1,0 +1,15 @@
+const attackTypes=['Port Scan','DDoS','SQL Injection','Brute Force','Phishing','Ransomware','Zero-Day','Insider Threat'];
+const models=['Random Forest','XGBoost','LSTM','Autoencoder'];
+let stats={scanned:0,detected:0,fp:0,totalConf:0,events:0};let attackCounts={};attackTypes.forEach(a=>attackCounts[a]=0);
+const modelChart=new Chart(document.getElementById('modelChart').getContext('2d'),{type:'bar',data:{labels:models,datasets:[{label:'Detection Accuracy (%)',data:[98,97,96,93],backgroundColor:'#3b82f6'}]},options:{scales:{y:{beginAtZero:true,max:100}}}});
+const attackDonut=new Chart(document.getElementById('attackDonut').getContext('2d'),{type:'doughnut',data:{labels:attackTypes,datasets:[{data:attackTypes.map(()=>0),backgroundColor:['#3b82f6','#6366f1','#06b6d4','#10b981','#f59e0b','#ef4444','#8b5cf6','#14b8a6']}]} });
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function rndIP(){return `${rnd(10,197)}.${rnd(0,255)}.${rnd(0,255)}.${rnd(1,254)}`;}
+function now(){return new Date().toLocaleTimeString();}
+let running=false,intervalId=null;
+function simulate(){stats.scanned+=rnd(1,4);const isAttack=Math.random()<0.35;const attack=isAttack?attackTypes[rnd(0,attackTypes.length-1)]:'Benign';const model=models[rnd(0,models.length-1)];const conf=isAttack?rnd(72,98):rnd(25,65);if(isAttack){stats.detected++;attackCounts[attack]++;stats.totalConf+=conf;}else{if(Math.random()<0.1){stats.fp++;stats.totalConf+=conf;}else{stats.totalConf+=conf*0.5;}}stats.events++;push({time:now(),src:rndIP(),dst:`10.0.${rnd(0,5)}.${rnd(1,254)}`,proto:['TCP','UDP','HTTP','HTTPS'][rnd(0,3)],type:attack,model,confidence:conf});}
+function push(e){const tbody=document.querySelector('#eventsTable tbody');const tr=document.createElement('tr');tr.innerHTML=`<td>${e.time}</td><td>${e.src}</td><td>${e.dst}</td><td>${e.proto}</td><td>${e.type}</td><td>${e.model}</td><td>${e.confidence}%</td>`;tbody.prepend(tr);while(tbody.children.length>15)tbody.removeChild(tbody.lastChild);refresh();}
+function refresh(){document.getElementById('scanned').innerText=stats.scanned;document.getElementById('detected').innerText=stats.detected;document.getElementById('fp').innerText=stats.fp;document.getElementById('avgconf').innerText=stats.events?Math.round(stats.totalConf/stats.events)+'%':'0%';attackDonut.data.datasets[0].data=attackTypes.map(a=>attackCounts[a]||0);attackDonut.update();modelChart.update();}
+document.getElementById('btnStart').onclick=()=>{if(running)return;running=true;document.getElementById('btnStart').disabled=true;document.getElementById('btnStop').disabled=false;intervalId=setInterval(simulate,parseInt(document.getElementById('speed').value));};
+document.getElementById('btnStop').onclick=()=>{running=false;document.getElementById('btnStart').disabled=false;document.getElementById('btnStop').disabled=true;clearInterval(intervalId);};
+document.getElementById('btnClear').onclick=()=>{stats={scanned:0,detected:0,fp:0,totalConf:0,events:0};attackTypes.forEach(a=>attackCounts[a]=0);document.querySelector('#eventsTable tbody').innerHTML='';refresh();};

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Driven Intrusion Detection System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <h1>AI-Driven Intrusion Detection System</h1>
+      <p class="subtitle">Adaptive Cybersecurity for Academic Networks</p>
+      <a href="#dashboard" class="btn">View Live Dashboard</a>
+    </div>
+  </header>
+  <nav class="navbar">
+    <a href="#about">About</a>
+    <a href="#method">Methodology</a>
+    <a href="#results">Results</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#explain">Explain</a>
+    <a href="#team">Team</a>
+  </nav>
+  <section id="about" class="section light">
+    <h2>About the Project</h2>
+    <p>This project develops an <b>AI-Driven Intrusion Detection System</b> that combines supervised and unsupervised learning models to detect cyber threats in academic networks. The system reduces false positives and identifies zero-day attacks.</p>
+  </section>
+  <section id="method" class="section light">
+    <h2>Methodology</h2>
+    <ol>
+      <li>Edge Sensors collect raw network data.</li>
+      <li>Processing extracts and normalizes features.</li>
+      <li>AI models classify threats.</li>
+      <li>Dashboard visualizes detections and issues alerts.</li>
+    </ol>
+    <div class="diagram"><object data="assets/architecture.svg" type="image/svg+xml"></object></div>
+  </section>
+  <section id="results" class="section light">
+    <h2>Key Results</h2>
+    <ul>
+      <li>Detection Accuracy: <b>96%</b></li>
+      <li>False Positive Rate: <b>&lt; 2.5%</b></li>
+      <li>Throughput: <b>110,000 flows/sec</b></li>
+    </ul>
+  </section>
+  <section id="dashboard" class="section dark">
+    <h2>Live IDS Dashboard</h2>
+    <div class="controls">
+      <button id="btnStart" class="btn">Start Simulation</button>
+      <button id="btnStop" class="btn" disabled>Stop</button>
+      <button id="btnClear" class="btn ghost">Clear</button>
+      <label>Speed <input id="speed" type="range" min="150" max="2000" value="600"></label>
+    </div>
+    <div class="stats">
+      <div class="stat"><h3 id="scanned">0</h3><p>Flows Scanned</p></div>
+      <div class="stat"><h3 id="detected">0</h3><p>Attacks Detected</p></div>
+      <div class="stat"><h3 id="fp">0</h3><p>False Positives</p></div>
+      <div class="stat"><h3 id="avgconf">0%</h3><p>Avg Confidence</p></div>
+    </div>
+    <div class="charts"><canvas id="modelChart"></canvas><canvas id="attackDonut"></canvas></div>
+    <h3>Recent Alerts</h3>
+    <table id="eventsTable">
+      <thead><tr><th>Time</th><th>Src IP</th><th>Dst IP</th><th>Proto</th><th>Attack</th><th>Model</th><th>Conf</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+  <section id="explain" class="section light">
+    <h2>How to Present</h2>
+    <ol>
+      <li>Introduce the project aim and challenges.</li>
+      <li>Explain methodology with the architecture diagram.</li>
+      <li>Show results.</li>
+      <li>Run the dashboard simulation and narrate alerts.</li>
+      <li>Conclude with future improvements.</li>
+    </ol>
+  </section>
+  <section id="team" class="section light">
+    <h2>Project Team</h2>
+    <p>Falana Esther Oluwatofunmi • Lawal Olanrewaju Adam • Oladipupo Fatimoh Oreoluwa • Erinle Timilehin Emmanuel</p>
+    <p><b>Supervisor:</b> Mr. Adebesin</p>
+  </section>
+  <footer class="footer"><p>&copy; 2025 AI-Driven IDS Project | Moshood Abiola Polytechnic</p></footer>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
